@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turniket Tizimi - Boshqaruv Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Kirish sahifasi -->
+    <div id="loginPage" class="login-container">
+        <div class="login-form">
+            <h2>Turniket Tizimiga Kirish</h2>
+            <div class="form-group">
+                <label for="username">Foydalanuvchi nomi</label>
+                <input type="text" id="username" placeholder="Foydalanuvchi nomingiz">
+            </div>
+            <div class="form-group">
+                <label for="password">Parol</label>
+                <input type="password" id="password" placeholder="Parolingiz">
+            </div>
+            <button class="btn btn-primary" onclick="login()">Kirish</button>
+        </div>
+    </div>
+
+    <!-- Boshqaruv paneli (dastlab yashirin) -->
+    <div id="dashboardPage" class="dashboard" style="display: none;">
+        <!-- Yon panel -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Turniket Tizimi</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li onclick="showSection('boshSahifa')" id="boshSahifaLink" class="active"><span>🏠</span> Bosh sahifa</li>
+                <li onclick="showSection('xodimlar')" id="xodimlarLink"><span>👥</span> Xodimlar</li>
+                <li onclick="showSection('hisobotlar')" id="hisobotlarLink"><span>📊</span> Hisobotlar</li>
+                <li onclick="showSection('sozlamalar')" id="sozlamalarLink"><span>⚙️</span> Sozlamalar</li>
+                <li onclick="logout()"><span>🚪</span> Chiqish</li>
+            </ul>
+        </div>
+
+        <!-- Asosiy kontent -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="currentSectionTitle">Boshqaruv Paneli</h1>
+                <div id="currentTime">2023-11-15 10:30:45</div>
+            </div>
+
+            <!-- Bo'limlar -->
+            <div id="boshSahifa" class="section">
+                <!-- Statistik kartalar -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <h3>Jami xodimlar</h3>
+                        <div id="totalEmployees" class="value">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Hozir ishdagilar</h3>
+                        <div id="presentEmployees" class="value">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Kelmaganlar</h3>
+                        <div id="absentEmployees" class="value">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Kech qolganlar</h3>
+                        <div id="lateEmployees" class="value">0</div>
+                    </div>
+                </div>
+
+                <!-- So'nggi harakatlar jadvali -->
+                <h2>So'nggi kirish-chiqishlar</h2>
+                <div class="table-container">
+                    <table id="recentActivitiesTable">
+                        <thead>
+                            <tr>
+                                <th>Xodim</th>
+                                <th>Vaqt</th>
+                                <th>Turniket</th>
+                                <th>Holat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Ma'lumotlar JavaScript orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Xodimlar bo'limi -->
+            <div id="xodimlar" class="section" style="display: none;">
+                <div class="section-header">
+                    <h2>Xodimlar Boshqaruvi</h2>
+                    <button class="btn btn-primary" onclick="openAddEmployeeModal()">Yangi xodim qo'shish</button>
+                </div>
+                
+                <div class="filters">
+                    <input type="text" id="employeeSearch" placeholder="Xodimlarni qidirish..." oninput="filterEmployees()">
+                    <select id="departmentFilter" onchange="filterEmployees()">
+                        <option value="">Barcha bo'limlar</option>
+                        <!-- Bo'limlar JavaScript orqali to'ldiriladi -->
+                    </select>
+                </div>
+                
+                <div class="table-container">
+                    <table id="employeesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ism Familiya</th>
+                                <th>Bo'lim</th>
+                                <th>Lavozim</th>
+                                <th>Status</th>
+                                <th>Harakatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Xodimlar ma'lumotlari JavaScript orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Hisobotlar bo'limi -->
+            <div id="hisobotlar" class="section" style="display: none;">
+                <h2>Hisobotlar</h2>
+                <div class="report-filters">
+                    <div class="filter-group">
+                        <label for="reportType">Hisobot turi:</label>
+                        <select id="reportType">
+                            <option value="daily">Kunlik hisobot</option>
+                            <option value="monthly">Oylik hisobot</option>
+                            <option value="yearly">Yillik hisobot</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="startDate">Boshlanish sanasi:</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="filter-group">
+                        <label for="endDate">Tugash sanasi:</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <button class="btn btn-primary" onclick="generateReport()">Hisobot yaratish</button>
+                </div>
+                
+                <div id="reportResult" class="report-result">
+                    <!-- Hisobot natijalari shu yerda ko'rsatiladi -->
+                </div>
+            </div>
+
+            <!-- Sozlamalar bo'limi -->
+            <div id="sozlamalar" class="section" style="display: none;">
+                <h2>Tizim Sozlamalari</h2>
+                
+                <div class="settings-container">
+                    <div class="setting-card">
+                        <h3>Umumiy sozlamalar</h3>
+                        <div class="setting-item">
+                            <label for="companyName">Kompaniya nomi:</label>
+                            <input type="text" id="companyName" placeholder="Kompaniya nomi">
+                        </div>
+                        <div class="setting-item">
+                            <label for="workStartTime">Ish boshlanish vaqti:</label>
+                            <input type="time" id="workStartTime">
+                        </div>
+                        <div class="setting-item">
+                            <label for="workEndTime">Ish tugash vaqti:</label>
+                            <input type="time" id="workEndTime">
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3>Xavfsizlik sozlamalari</h3>
+                        <div class="setting-item">
+                            <label for="adminPassword">Administrator paroli:</label>
+                            <input type="password" id="adminPassword" placeholder="Yangi parol">
+                        </div>
+                        <div class="setting-item">
+                            <label for="sessionTimeout">Sessiya vaqti (daqiqa):</label>
+                            <input type="number" id="sessionTimeout" min="5" max="240">
+                        </div>
+                    </div>
+                    
+                    <div class="setting-card">
+                        <h3>Ma'lumotlarni boshqarish</h3>
+                        <div class="setting-item">
+                            <button class="btn btn-primary" onclick="backupData()">Ma'lumotlarni zaxiralash</button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-secondary" onclick="restoreData()">Ma'lumotlarni tiklash</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-actions">
+                    <button class="btn btn-primary" onclick="saveSettings()">Sozlamalarni saqlash</button>
+                    <button class="btn btn-secondary" onclick="resetSettings()">Standart sozlamalar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xodim qo'shish modali -->
+    <div id="addEmployeeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addEmployeeModal')">&times;</span>
+            <h2>Yangi xodim qo'shish</h2>
+            <div class="form-group">
+                <label for="newEmployeeName">Ism Familiya</label>
+                <input type="text" id="newEmployeeName" placeholder="Ism va familiya">
+            </div>
+            <div class="form-group">
+                <label for="newEmployeeDepartment">Bo'lim</label>
+                <select id="newEmployeeDepartment">
+                    <option value="">Bo'limni tanlang</option>
+                    <option value="IT">IT bo'limi</option>
+                    <option value="HR">HR bo'limi</option>
+                    <option value="Finance">Moliya bo'limi</option>
+                    <option value="Production">Ishlab chiqarish</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="newEmployeePosition">Lavozim</label>
+                <input type="text" id="newEmployeePosition" placeholder="Lavozim">
+            </div>
+            <div class="form-group">
+                <label for="newEmployeeCard">Karta ID</label>
+                <input type="text" id="newEmployeeCard" placeholder="Karta identifikatori">
+            </div>
+            <button class="btn btn-primary" onclick="addEmployee()">Qo'shish</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="xodimlar.js"></script>
+    <script src="hisobotlar.js"></script>
+    <script src="sozlamalar.js"></script>
+    <script src="turniketapi.js"></script>
+</body>
+</html>
